@@ -1,6 +1,6 @@
 {
   "name": "react-burger-menu",
-  "version": "2.6.9",
+  "version": "2.6.10",
   "description": "An off-canvas sidebar component with a collection of effects and styles using CSS transitions and SVG path animations",
   "main": "lib/BurgerMenu.js",
   "author": "Imogen Wentworth",
@@ -62,13 +62,13 @@
     "snapsvg": "global:Snap"
   },
   "scripts": {
-    "build": "gulp clean && NODE_ENV=production gulp build",
+    "build": "node init && gulp clean && NODE_ENV=production gulp build",
     "examples": "gulp dev:server",
     "lint": "eslint ./; true",
     "prettier": "prettier \"src/**/*.js\" --single-quote --no-config --ignore-path ./.prettierignore --write && git add . && git status",
     "publish:site": "gulp publish:examples",
     "publish:version": "gulp commit:version && gulp push",
-    "start": "gulp dev",
+    "start": "node init && gulp dev",
     "test": "cross-env NODE_ENV=test mocha --require babel-register --require jsdom-global/register --reporter list",
     "test:watch": "npm test -- --watch --reporter min",
     "coverage": "nyc npm test && nyc report --reporter=lcov",
